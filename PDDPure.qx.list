@@ -1,0 +1,87 @@
+# 拼多多去广告分流（Quantumult X 用，可选）
+# 对应 Loon 插件 PDDPure.plugin 的 [Rule] 段中能被 QX 表达的部分。
+# 只加 PDDPure.qx.conf 其实已经够用；加上这个能在连接层再拦一层私有长连接与裸 IP 网关。
+# 添加分流时「策略」保持默认 reject，不要设成强制策略。
+
+# 一、Titan 私有长连接 / WebSocket 隧道 / IPv6 旁路 / HTTPDNS
+host, titan.pinduoduo.com, reject
+host, titan-mt.pinduoduo.com, reject
+host, titan.yangkeduo.com, reject
+host, titan-a.pinduoduo.com, reject
+host, titan-b.pinduoduo.com, reject
+host, titan-c.pinduoduo.com, reject
+host, titan-d.pinduoduo.com, reject
+host, titan-im.pinduoduo.com, reject
+host, titan-v2.pinduoduo.com, reject
+host, titan-ws.pinduoduo.com, reject
+host, titan-im.yangkeduo.com, reject
+host, titan-mt.yangkeduo.com, reject
+host, longlink.pinduoduo.com, reject
+host, longlink.yangkeduo.com, reject
+host, quic.pinduoduo.com, reject
+host, api-ipv6.pinduoduo.com, reject
+host, api-ipv6.yangkeduo.com, reject
+host, xg.pinduoduo.com, reject
+host, xg.yangkeduo.com, reject
+
+# 二、拼多多私有 HTTPDNS 与裸 IP 加密调度网关
+ip-cidr, 114.110.96.0/23, reject, no-resolve
+ip-cidr, 101.35.204.35/32, reject, no-resolve
+ip-cidr, 101.35.212.35/32, reject, no-resolve
+ip-cidr, 81.69.130.131/32, reject, no-resolve
+ip-cidr, 81.69.130.121/32, reject, no-resolve
+ip-cidr, 121.5.84.85/32, reject, no-resolve
+
+# 三、缓存的裸 IP Titan 私有长连接
+ip-cidr, 36.152.46.0/24, reject, no-resolve
+ip-cidr, 117.185.242.0/24, reject, no-resolve
+ip-cidr, 117.185.244.0/24, reject, no-resolve
+ip-cidr, 183.194.214.0/24, reject, no-resolve
+ip-cidr, 114.110.98.0/23, reject, no-resolve
+ip-cidr, 49.235.102.0/24, reject, no-resolve
+
+# 四、titan.pinduoduo.com 解析出的腾讯云单机长连接服务器
+ip-cidr, 81.69.104.17/32, reject, no-resolve
+ip-cidr, 81.69.104.33/32, reject, no-resolve
+ip-cidr, 81.69.105.47/32, reject, no-resolve
+ip-cidr, 81.69.105.56/32, reject, no-resolve
+ip-cidr, 81.69.116.33/32, reject, no-resolve
+ip-cidr, 81.69.204.21/32, reject, no-resolve
+ip-cidr, 111.231.95.17/32, reject, no-resolve
+ip-cidr, 111.231.130.223/32, reject, no-resolve
+ip-cidr, 212.129.232.162/32, reject, no-resolve
+ip-cidr, 81.69.208.23/32, reject, no-resolve
+
+# 五、移动宽带（Wi-Fi）长连接单机服务器
+ip-cidr, 49.234.252.81/32, reject, no-resolve
+ip-cidr, 175.24.144.100/32, reject, no-resolve
+
+# 六、电信与联通网络下的裸 IP 长连接网关
+ip-cidr, 101.226.73.0/24, reject, no-resolve
+ip-cidr, 101.226.147.0/24, reject, no-resolve
+ip-cidr, 101.226.152.0/24, reject, no-resolve
+ip-cidr, 180.163.214.0/24, reject, no-resolve
+ip-cidr, 58.217.134.0/24, reject, no-resolve
+ip-cidr, 116.128.184.0/24, reject, no-resolve
+ip-cidr, 220.196.137.0/24, reject, no-resolve
+ip-cidr, 223.167.252.0/24, reject, no-resolve
+ip-cidr, 58.240.182.0/24, reject, no-resolve
+
+# 七、埋点与 APM 性能日志（放行 cdl-1 / cdl-p2 页面组件包 CDN）
+host, th.pinduoduo.com, reject
+host, th-a.pinduoduo.com, reject
+host, th-b.pinduoduo.com, reject
+host, th.yangkeduo.com, reject
+host, ta.pinduoduo.com, reject
+host, ta-a.pinduoduo.com, reject
+host, ta.yangkeduo.com, reject
+host, abtk.pinduoduo.com, reject
+host, apm.pinduoduo.com, reject
+host, apm-a.pinduoduo.com, reject
+
+# 八、核心接口与静态资源直连（与 Loon 版保持一致；不想强制直连可整段删掉，交给主配置分流）
+host-suffix, pinduoduo.com, direct
+host-suffix, pinduoduo.net, direct
+host-suffix, yangkeduo.com, direct
+host-suffix, pddpic.com, direct
+host-suffix, pddugc.com, direct
