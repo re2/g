@@ -1,0 +1,21 @@
+#!name=银盛支付去广告
+#!desc=银盛支付净化：去除开屏广告、定制广告、首页弹窗与首页活动图，拦截广告曝光上报，开关自选。版本日期: 2026-12-26 19:12:00
+#!author=w713324
+#!icon=https://raw.githubusercontent.com/w713324/Loon-plugins/main/ysepay/icon.png
+#!date=2026-12-26 19:12:00
+
+[Argument]
+splash = switch,true,tag=【开屏】开屏/定制广告
+popup = switch,true,tag=【弹窗】首页弹窗广告
+activity = switch,true,tag=【精简】首页活动图
+tracking = switch,true,tag=【上报】广告曝光上报
+
+[Rewrite]
+request if ${splash} == true && ${url} ~= /^https:\/\/ya-sdn\.ysepay\.com\/ma_gate\/advertisement\/(checkUpdateV2|customV2)/i then reject(200)
+response if ${splash} == true && ${url} ~= /^https:\/\/ads\.ysepay\.com\/ads\/ctrl\/getAdvertisingInfo/i then response.json.jq(`.data=null`)
+request if ${popup} == true && ${url} ~= /^https:\/\/ya-sdn\.ysepay\.com\/ma_gate\/popupAds\/query/i then reject(200)
+request if ${activity} == true && ${url} ~= /^https:\/\/ya-sdn\.ysepay\.com\/ma_gate\/home\/queryActivityImgV2/i then reject(200)
+request if ${tracking} == true && ${url} ~= /^https:\/\/ads\.ysepay\.com\/ads\/ctrl\/pushAdvertisingImpression/i then reject(200)
+
+[MITM]
+hostname = ya-sdn.ysepay.com, ads.ysepay.com
